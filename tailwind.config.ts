@@ -1,39 +1,23 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        accent: '#6c63ff',
-        'accent-light': '#a78bfa',
-        'surface': 'rgba(255,255,255,0.04)',
-        'border-dim': 'rgba(255,255,255,0.08)',
-        bg: '#0a0a0f',
-        'bg-card': '#111118',
+        ground: "var(--ground)",
+        panel: "var(--panel)",
+        ink: "var(--ink)",
+        soft: "var(--soft)",
+        line: "var(--line)",
+        signal: "var(--signal)",
+        "on-signal": "var(--on-signal)",
+        band: "var(--band)",
+        "on-band": "var(--on-band)",
+        "on-band-soft": "var(--on-band-soft)",
       },
-      fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.5s ease-out both',
-        'slide-up': 'slideUp 0.5s ease-out both',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
+      fontFamily: { sans: ["var(--font-sans)", "system-ui", "sans-serif"] },
+      maxWidth: { page: "1200px" },
     },
   },
   plugins: [],
