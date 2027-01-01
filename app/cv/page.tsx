@@ -18,9 +18,9 @@ const css = `
 `;
 
 const bullets = [
-  "Co-built Scheduler, a workforce-scheduling SaaS, from first commit to production use by ~30 companies and 700+ stores; owned roughly half of the Angular frontend and C#/.NET backend, including ~50 REST APIs.",
+  "Built Scheduler, a workforce-scheduling SaaS, with the team from first commit to production use by ~30 companies and 700+ stores; owned roughly half of the Angular frontend and C#/.NET backend, including ~50 REST APIs.",
   "Developed an AI voice assistant on the OpenAI API that turns spoken instructions into shift create, edit and delete actions, with a summary the manager approves before anything is saved.",
-  "Integrated Infor and Micros POS systems and added a compatibility layer that lets companies switch providers without corrupting live data, ending manual production-data fixes.",
+  "Integrated Infor and Micros POS systems and added a compatibility layer that let 300+ stores switch providers without data loss, ending manual production-data fixes.",
   "Built a sales forecasting engine on past sales to match staffing with demand.",
   "Set up an Angular 14+ Nx workspace for three applications with shared libraries for reusable components.",
   "Released through Azure DevOps CI/CD to Azure App Services, checked logs after releases and fixed production problems.",
@@ -54,8 +54,8 @@ export default function CV() {
 
       <h2>Summary</h2>
       <p>
-        Full-stack software engineer with 3+ years of experience in Angular, C#/ASP.NET Core and Azure. Co-built a scheduling
-        product used by ~30 companies and 700+ stores, and takes features from client requirements to release and support.
+        Full-stack software engineer with 3+ years of experience in Angular, C#/ASP.NET Core and Azure. Built a scheduling
+        product with the team, used by ~30 companies and 700+ stores, and takes features from client requirements to release and support.
       </p>
 
       <h2>Technical Skills</h2>
@@ -71,8 +71,8 @@ export default function CV() {
       <p><i>Side project with two other developers · Angular, Material UI, Tailwind CSS, Node.js, SQL Server</i></p>
       <ul>
         <li>Guide 2 developers on a property management system for US hotels, from requirements to technical design, with 200+ user stories.</li>
-        <li>Work on backend APIs and financial features: payment records, invoices, balances and monthly and annual calculations.</li>
-        <li>Designed the payment workflows for card terminals and cash with the Elavon gateway.</li>
+        <li>Build backend APIs and reports in Node.js, manage the Azure DevOps board, and review and merge pull requests.</li>
+        <li>Designed the UI, the billing flow (invoices, balances, monthly and annual calculations) and the payment workflows for card terminals and cash with the Elavon gateway.</li>
       </ul>
       <p style={{ marginTop: "1mm" }}>
         <b>Live websites:</b> <a href="https://trilingolearning.vercel.app/">TriLingo</a> (AI language app, Next.js) ·{" "}

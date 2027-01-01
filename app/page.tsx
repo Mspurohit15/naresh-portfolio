@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -5,7 +6,9 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ShiftDemo from "@/components/ShiftDemo";
-import { cases, jobs, languages, liveProjects, principles, proof, site, skills } from "@/lib/content";
+import { cases, hiringFacts, jobs, liveProjects, principles, proof, site, skills } from "@/lib/content";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const person = {
   "@context": "https://schema.org",
@@ -32,14 +35,14 @@ export default function Home() {
                 Full-stack engineer who owns the work from first talk to live product.
               </h1>
               <p className="mt-6 max-w-[54ch] text-lg text-soft sm:text-xl sm:leading-relaxed">
-                I build web applications with Angular, C#/ASP.NET Core and Azure. In 3+ years I co-built a scheduling
+                I build web applications with Angular, C#/ASP.NET Core and Azure. In 3+ years my team and I built a scheduling
                 product that about 30 companies use to plan staff in 700+ stores.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={site.cv} download className="btn-signal">Download CV</a>
                 <a href="#work" className="btn-line">See my work</a>
               </div>
-              <p className="mt-8 text-soft">Berlin, Germany. German work permit. Available immediately.</p>
+              <p className="mt-8 text-soft">Based in Berlin with a German work permit. Open to roles in Germany and across Europe, available immediately.</p>
             </div>
             <div className="-mx-5 flex items-end justify-center bg-signal px-5 pt-10 sm:-mx-8 lg:mx-0 lg:bg-transparent lg:px-0 lg:pl-8 lg:pt-16">
               <Image
@@ -69,7 +72,7 @@ export default function Home() {
 
         {/* Work */}
         <section id="work" className="wrap py-16 sm:py-24">
-          <h2 className="h2">Products I helped build</h2>
+          <h2 className="h2">Products I built with my teams</h2>
           <p className="mt-3 max-w-[60ch] text-lg text-soft">
             Three case studies: the problem, what I owned, what I decided and what I learned.
           </p>
@@ -94,14 +97,24 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Demo */}
-        <section className="bg-panel">
-          <div className="wrap py-16 sm:py-24">
-            <h2 className="h2 max-w-[22ch]">Try the idea behind the voice assistant</h2>
-            <p className="mb-10 mt-3 max-w-[60ch] text-lg text-soft">
-              Store managers speak, the AI drafts the change, and a person decides. Approve or reject one yourself.
-            </p>
-            <ShiftDemo />
+        {/* Ownership */}
+        <section id="ownership" className="bg-band text-on-band">
+          <div className="wrap grid gap-12 py-16 sm:py-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 className="h2">What you get when I join a team</h2>
+              <p className="mt-4 max-w-[40ch] text-lg text-on-band-soft">
+                Six things you can rely on, each with an example from my work.
+              </p>
+            </div>
+            <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+              {principles.map((p) => (
+                <div key={p.title}>
+                  <h3 className="text-xl font-bold text-signal">{p.title}</h3>
+                  <p className="mt-2 font-semibold">{p.promise}</p>
+                  <p className="mt-2 text-on-band-soft">{p.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -135,23 +148,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Ownership */}
-        <section id="ownership" className="bg-band text-on-band">
-          <div className="wrap grid gap-12 py-16 sm:py-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <h2 className="h2">What you get when I join a team</h2>
-              <p className="mt-4 max-w-[40ch] text-lg text-on-band-soft">
-                What drives me is seeing something I built used every day. This is how I get there.
-              </p>
-            </div>
-            <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-              {principles.map((p) => (
-                <div key={p.title}>
-                  <h3 className="text-xl font-bold text-signal">{p.title}</h3>
-                  <p className="mt-2 text-on-band-soft">{p.text}</p>
-                </div>
-              ))}
-            </div>
+        {/* Demo */}
+        <section className="bg-panel">
+          <div className="wrap py-16 sm:py-24">
+            <h2 className="h2 max-w-[22ch]">Try the idea behind the voice assistant</h2>
+            <p className="mb-10 mt-3 max-w-[60ch] text-lg text-soft">
+              Store managers speak, the AI drafts the change, and a person decides. Approve or reject one yourself.
+            </p>
+            <ShiftDemo />
           </div>
         </section>
 
@@ -188,16 +192,9 @@ export default function Home() {
                   In college I led the startup club for a year and ran workshops for 100+ students, taking them from a first
                   idea to a plan.
                 </p>
-                <p>Now I live in Berlin and want to join a team that builds something people rely on.</p>
+                <p>Now I live in Berlin and want to join a team in Germany or elsewhere in Europe that builds something people
+                  rely on.</p>
               </div>
-              <dl className="mt-8 max-w-[420px]">
-                {languages.map((l) => (
-                  <div key={l.name} className="flex justify-between border-t border-line py-3">
-                    <dt className="font-semibold">{l.name}</dt>
-                    <dd>{l.level}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
             <div>
               <h2 className="h2">What I work with</h2>
@@ -215,6 +212,20 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Hiring facts */}
+        <section id="hiring" className="wrap py-16 sm:py-24">
+          <h2 className="h2">Hiring in Germany or Europe?</h2>
+          <p className="mt-3 max-w-[60ch] text-lg text-soft">The practical details, so you don&apos;t have to ask.</p>
+          <dl className="mt-10 grid gap-x-10 border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-3">
+            {hiringFacts.map((f) => (
+              <div key={f.label} className="border-b border-line py-6">
+                <dt className="text-soft">{f.label}</dt>
+                <dd className="mt-1 text-lg font-bold leading-snug">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <Contact />

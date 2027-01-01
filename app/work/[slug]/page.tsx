@@ -15,7 +15,7 @@ export const generateStaticParams = () => cases.map(({ slug }) => ({ slug }));
 
 export function generateMetadata({ params }: Props): Metadata {
   const c = cases.find((x) => x.slug === params.slug);
-  return c ? { title: c.title, description: c.summary, openGraph: { title: c.title, description: c.summary } } : {};
+  return c ? { title: c.title, description: c.summary, alternates: { canonical: `/work/${c.slug}` }, openGraph: { title: c.title, description: c.summary } } : {};
 }
 
 export default function CasePage({ params }: Props) {
@@ -61,6 +61,14 @@ export default function CasePage({ params }: Props) {
               {c.owned.map((o) => <li key={o}>{o}</li>)}
             </ul>
           </section>
+          {c.team && (
+            <section className={row}>
+              <h2 className="text-2xl font-bold">What we built as a team</h2>
+              <ul className="max-w-[62ch] list-disc space-y-2 pl-5 text-lg marker:text-soft">
+                {c.team.map((x) => <li key={x}>{x}</li>)}
+              </ul>
+            </section>
+          )}
           <section className={row}>
             <h2 className="text-2xl font-bold">Decisions</h2>
             <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">

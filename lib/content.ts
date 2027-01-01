@@ -9,13 +9,13 @@ export const site = {
   github: "https://github.com/Mspurohit15",
   cv: "/Naresh_Purohit_CV.pdf",
   description:
-    "Full-stack software engineer in Berlin with 3+ years of experience in Angular, C#/ASP.NET Core and Azure. Co-built a scheduling product used by about 30 companies and 700+ stores.",
+    "Full-stack software engineer in Berlin with 3+ years of experience in Angular, C#/ASP.NET Core and Azure. Built a scheduling product with a small team, used by about 30 companies and 700+ stores. Open to roles in Germany and across Europe.",
 };
 
 export const proof = [
-  { value: "~30", label: "companies run their shifts on Scheduler, the product I co-built" },
+  { value: "~30", label: "companies run their shifts on Scheduler, the product I built with my team" },
   { value: "700+", label: "stores planning staff with it" },
-  { value: "~50", label: "REST APIs I owned in its C#/.NET backend" },
+  { value: "300+", label: "stores switched POS provider through the layer I built, without data loss" },
   { value: "400+", label: "user stories across three Veloxcore applications" },
 ];
 
@@ -27,6 +27,7 @@ export type CaseStudy = {
   meta: { label: string; value: string }[];
   problem: string[];
   owned: string[];
+  team?: string[]; // built together, not owned alone
   decisions: { title: string; text: string }[];
   result: string[];
   learned: string;
@@ -39,26 +40,32 @@ export const cases: CaseStudy[] = [
     title: "Scheduler",
     kind: "Workforce scheduling for retail",
     summary:
-      "I co-built this product from the first commit to daily use by about 30 companies, and owned roughly half of its frontend and backend.",
+      "I built this product with a small team, from the first commit to daily use by about 30 companies, and owned roughly half of its frontend and backend.",
     meta: [
-      { label: "Role", value: "Full-stack engineer, co-builder" },
+      { label: "Role", value: "Full-stack engineer" },
       { label: "Company", value: "Veloxcore" },
       { label: "Used by", value: "~30 companies, 700+ stores" },
     ],
     problem: [
       "Retail managers have to plan shifts, labour hours and labour cost against sales that change every week. Several people edit the same plan, and the sales figures sit in a separate point-of-sale system.",
     ],
+    team: [
+      "Recurring shifts, employee availability, time off and shift trading",
+      "The SQL Server tables behind schedules, employees and stores",
+      "Architecture and product workflow decisions",
+    ],
     owned: [
       "Roughly half of the Angular frontend and the C#/.NET backend, including about 50 REST APIs",
       "The sales forecasting engine that helps managers match staffing to demand",
       "The integration with the Infor and Micros point-of-sale systems",
+      "A login conflict system for credential changes across linked accounts",
       "Shared UI components, their inputs and their usage docs",
       "Checking logs after releases and fixing production problems",
     ],
     decisions: [
       {
         title: "A layer between us and the POS provider",
-        text: "Companies sometimes change their point-of-sale provider. I added a compatibility layer so they can switch without corrupting live scheduling data. That ended the manual fixes to production data.",
+        text: "Companies sometimes change their point-of-sale provider. I added a compatibility layer so they can switch without corrupting live scheduling data. More than 300 stores switched without data loss, and the manual fixes to production data ended.",
       },
       {
         title: "One workspace for three applications",
@@ -118,32 +125,36 @@ export const cases: CaseStudy[] = [
     title: "HotelEase",
     kind: "Property management for US hotels",
     summary:
-      "A side project with two other developers. I lead the technical design, write the requirements and work on the backend and its financial features.",
+      "A side project with two other developers. I lead the technical design, write the requirements, design the UI and review the code. It is still in development.",
     meta: [
       { label: "Role", value: "Lead, team of three" },
       { label: "Since", value: "April 2025" },
-      { label: "Scope", value: "200+ user stories" },
+      { label: "Status", value: "In development, not live yet" },
     ],
     problem: [
       "A hotel front desk works with reservations, guests, rooms, housekeeping and money at the same time. Each part has to agree with the others, and a balance that is slightly wrong is still wrong.",
     ],
     owned: [
       "Business requirements and the 200+ user stories made from them",
-      "Guiding two developers and deciding how features should work",
-      "Backend APIs in Node.js and Express, and database operations",
-      "Payment records, invoices, balances and monthly and annual calculations",
+      "Guiding two developers and managing the work on an Azure DevOps board",
+      "Reviewing and merging pull requests",
+      "The UI design, including the dashboard",
+      "The Angular project setup and the first reservation screens",
+      "Backend APIs in Node.js and Express, including reports on occupancy, revenue and guest sources",
+      "The design of the billing flow: payment records, invoices, balances and monthly and annual calculations",
     ],
     decisions: [
       {
         title: "Payment flow designed before code",
-        text: "I designed how card terminal and cash payments are recorded with the Elavon gateway: authorise at booking, capture later. The design covers how each transaction shows up in bookings, invoices and balances.",
+        text: "I designed how card terminal and cash payments should work with the Elavon gateway: authorise at booking, capture later. This is a design and is not built yet.",
       },
       {
-        title: "Checking the money by hand",
-        text: "Totals and balances did not match at one point. I compared both sides by hand until I found where they split.",
+        title: "Every transaction has a clear trail",
+        text: "The design sets out how each payment is recorded and how it shows up in bookings, invoices and balances.",
       },
     ],
     result: [
+      "Still in development and not used by hotels yet.",
       "Modules for reservations, guests, room availability, housekeeping and room blocking, described in 200+ user stories.",
     ],
     learned: "Design the data first. The screens can change later, but wrong data follows you everywhere.",
@@ -177,28 +188,34 @@ export const liveProjects = [
 
 export const principles = [
   {
-    title: "I own it to the end",
-    text: "I collected requirements directly from clients, designed the feature, built both sides and checked the logs in Azure after the release. Done means it works for the person using it.",
+    title: "Ownership",
+    promise: "I take a feature from the first client talk to daily use.",
+    text: "On Scheduler I collected requirements from clients, designed features, built both frontend and backend, and released them. I owned roughly half of the product's code.",
   },
   {
-    title: "I fix the cause",
-    text: "When switching POS providers kept damaging live data, I built a compatibility layer instead of repairing records again. The manual fixes stopped.",
+    title: "Responsibility",
+    promise: "I look after the team's work, not only my own.",
+    text: "I mentored three developers, reviewed their code and planned tasks with them. I was the second technical contact after the team lead.",
   },
   {
-    title: "I test before others have to",
-    text: "I checked each user story against its requirements before release, and wrote unit tests for the Angular side with Jasmine and Karma.",
+    title: "Accountability",
+    promise: "My work is not done at the release.",
+    text: "I checked the logs in Azure after releases and fixed production problems. When POS changes kept damaging live data, I removed the cause instead of repairing records again.",
   },
   {
-    title: "I help the team move",
-    text: "I mentored three developers, onboarded new ones and was the second technical contact after the team lead. I also wrote docs for the components we shared.",
+    title: "Reliability",
+    promise: "I test before customers have to.",
+    text: "I checked each user story against its requirements before release and wrote unit tests for the Angular side with Jasmine and Karma.",
   },
   {
-    title: "I say what is true",
-    text: "If I don't know something, I say so early. On this site you can see what I use daily and what I have only used in small projects.",
+    title: "Honesty",
+    promise: "I say early what I don't know.",
+    text: "On this site you can see which tools I used daily, which I used in real projects and which I only know from small ones.",
   },
   {
-    title: "I keep learning",
-    text: "I moved to Berlin and am learning German, now at B1. I build small products of my own to try new tools.",
+    title: "Learning",
+    promise: "I close gaps myself.",
+    text: "I moved to Berlin and am learning German. I build small products of my own to try new tools, like the language app TriLingo.",
   },
 ];
 
@@ -208,7 +225,8 @@ export const jobs = [
     org: "Veloxcore Pvt Ltd, Ahmedabad, India",
     date: "July 2023 – April 2026",
     points: [
-      "Co-built Scheduler from first commit to production use by about 30 companies and 700+ stores.",
+      "Built Scheduler with the team, from first commit to production use by about 30 companies and 700+ stores.",
+      "Built reports, C# APIs and database work for sales-and-labor. Together with Scheduler it supports 4,000+ stores.",
       "Built the AI voice assistant, the sales forecasting engine and the Infor and Micros POS integrations.",
       "Set up an Angular Nx workspace for three applications with shared libraries.",
       "Mentored three developers through code reviews, task planning and help with complex modules.",
@@ -248,13 +266,16 @@ export const skills = [
     items: ["Node.js", "Express", "OpenAI API", "Azure Functions", "Azure Service Bus", "Elasticsearch", "OAuth 2.0 and JWT", "Tailwind CSS", "Jasmine and Karma"],
   },
   {
-    title: "Small projects and basics",
+    title: "Basics",
     items: ["React", "Next.js", "Python"],
   },
 ];
 
-export const languages = [
-  { name: "English", level: "Fluent" },
-  { name: "German", level: "Learning (B1)" },
-  { name: "Hindi", level: "Native" },
+export const hiringFacts = [
+  { label: "Based in", value: "Berlin, Germany" },
+  { label: "Where I can work", value: "Anywhere in Germany or elsewhere in Europe. Ready to relocate." },
+  { label: "Roles", value: "Permanent full-stack, backend or Angular roles" },
+  { label: "Work permit", value: "German work permit" },
+  { label: "Start", value: "Immediately, no notice period" },
+  { label: "Languages", value: "English (fluent), German (learning, B1), Hindi (native)" },
 ];
