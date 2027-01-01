@@ -1,143 +1,42 @@
-﻿# Naresh Kumar Purohit - Portfolio Website
+# Naresh Kumar Purohit: portfolio
 
-A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS, featuring Apple-like smooth scrolling animations and a premium design aesthetic.
+Personal website with case studies, live projects and a downloadable CV.
+Built with Next.js 14 (App Router), TypeScript and Tailwind CSS. No backend.
 
-## 🚀 Features
-
-- **Next.js 14** with App Router and TypeScript
-- **Tailwind CSS** for styling with custom theme
-- **Smooth Scrolling** powered by Lenis (Apple-like experience)
-- **Scroll Animations** with Framer Motion
-- **Glassmorphism** UI design
-- **Fully Responsive** mobile-first design
-- **No Personal Images** - elegant gradient-based design
-- **SEO Optimized** with proper metadata
-- **Static Export** ready for GitHub Pages
-
-## 🛠️ Tech Stack
-
-- **Framework:** Next.js 14
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion, Lenis
-- **Icons:** Lucide React
-- **Fonts:** Inter, Outfit (Google Fonts)
-
-## 📦 Installation
+## Run it
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
 ```
 
-## 🌐 Development
+## Change the content
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+| What | Where |
+|---|---|
+| Text, projects, jobs, skills, links | `lib/content.ts` |
+| Home page intro and About text | `app/page.tsx` |
+| Contact text | `components/Contact.tsx` |
+| Colours (light and dark) | top of `app/globals.css` |
+| Photo | `public/naresh.jpg` |
+| Project screenshots | `public/work/` |
 
-## 📁 Project Structure
+A new entry in `cases` in `lib/content.ts` creates its own page at `/work/<slug>`.
 
-```
-├── app/
-│   ├── layout.tsx          # Root layout with metadata
-│   ├── page.tsx            # Home page
-│   └── globals.css         # Global styles
-├── components/
-│   ├── layout/
-│   │   ├── Navigation.tsx  # Sticky navigation
-│   │   └── Footer.tsx      # Footer component
-│   ├── sections/
-│   │   ├── Hero.tsx        # Hero section
-│   │   ├── About.tsx       # About section
-│   │   ├── Skills.tsx      # Skills section
-│   │   ├── Experience.tsx  # Experience timeline
-│   │   ├── Projects.tsx    # Projects grid
-│   │   ├── Content.tsx     # LinkedIn content
-│   │   └── Contact.tsx     # Contact section
-│   └── ui/
-│       ├── SmoothScroll.tsx       # Lenis wrapper
-│       ├── AnimatedSection.tsx    # Scroll animations
-│       └── GradientBackground.tsx # Animated background
-├── lib/
-│   └── utils.ts            # Utility functions
-└── public/
-    └── icons/              # Favicon and icons
-```
+## Update the CV
 
-## 🎨 Design Features
+The PDF is printed from the page `/cv` (`app/cv/page.tsx`):
 
-- **Gradient Text Effects** - Purple to blue gradients
-- **Glassmorphism Cards** - Frosted glass effect
-- **Animated Gradient Orbs** - Dynamic background
-- **Smooth Scroll** - Apple-like scrolling experience
-- **Hover Animations** - Interactive elements
-- **Responsive Design** - Mobile, tablet, desktop
+1. Edit `app/cv/page.tsx`, run `npm run dev` and open `http://localhost:3000/cv` in Chrome.
+2. Print, choose "Save as PDF", A4, and turn background graphics on.
+3. Save it as `public/Naresh_Purohit_CV.pdf`. Check that it is still one page.
 
-## 🚢 Deployment
+The file is public, so it has no phone number.
 
-### GitHub Pages
+## Deploy
 
-1. Build the static site:
+The site is made for Vercel, which detects Next.js without extra settings.
 
-```bash
-npm run build
-```
-
-2. The output will be in the `out/` directory
-
-3. Configure GitHub Pages to serve from the `out/` directory or push the `out/` contents to a `gh-pages` branch
-
-### Vercel/Netlify
-
-Simply connect your repository and deploy. The platform will automatically detect Next.js and configure the build.
-
-## 📝 Customization
-
-### Colors
-
-Edit `tailwind.config.ts` to customize the color scheme:
-
-```typescript
-colors: {
-  primary: {
-    DEFAULT: '#667eea',
-    light: '#764ba2',
-    dark: '#302b63',
-  },
-}
-```
-
-### Content
-
-Update the content in the respective component files:
-
-- `components/sections/Hero.tsx` - Personal info
-- `components/sections/About.tsx` - About text and stats
-- `components/sections/Skills.tsx` - Technical skills
-- `components/sections/Experience.tsx` - Work experience
-- `components/sections/Projects.tsx` - Projects
-- `components/sections/Content.tsx` - LinkedIn posts
-- `components/sections/Contact.tsx` - Contact information
-
-## 📄 License
-
-© 2024 Naresh Kumar Purohit. All rights reserved.
-
-## 🤝 Connect
-
-- **LinkedIn:** [nareshpurohit](https://www.linkedin.com/in/nareshpurohit)
-- **GitHub:** [Mspurohit15](https://github.com/Mspurohit15)
-- **Twitter:** [@MSpurohit15](https://twitter.com/MSpurohit15)
-- **Email:** nareshkumarpurohit7890@gmail.com
-
----
-
-Built with ❤️ using Next.js and Tailwind CSS
+© Naresh Kumar Purohit. All rights reserved.
